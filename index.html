@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1298d4">
+<title>Modern Kids — نظام الإدارة</title>
+<script>
+/* if this page came out of a cache, pull the current build instead */
+(function () {
+  var CUR = '104';
+  function go() {
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.v) return;
+        var v = String(j.v);
+        if (v === CUR) { try { sessionStorage.removeItem('mk_reload'); } catch (e) { } return; }
+        var n = parseInt(sessionStorage.getItem('mk_reload') || '0', 10);
+        if (n >= 2) return;
+        try { sessionStorage.setItem('mk_reload', String(n + 1)); } catch (e) { }
+        var u = new URL(location.href);
+        u.searchParams.set('v', v);
+        u.searchParams.set('r', String(n + 1));
+        location.replace(u.toString());
+      }).catch(function () { });
+  }
+  try { go(); } catch (e) { }
+})();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Modern Kids">
+<link rel="stylesheet" href="styles.css?v=104">
+</head>
+<body>
+<div id="root"></div>
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal-back" hidden><div class="modal" id="modal-box"></div></div>
+<div id="print-area" class="print-area"></div>
+<script src="core.js?v=104"></script>
+<script src="print.js?v=104"></script>
+<script src="pages-sales.js?v=104"></script>
+<script src="pages-stock.js?v=104"></script>
+<script src="pages-admin.js?v=104"></script>
+<script src="vendor/qrcode.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/jsqr.js"></script>
+<script src="pages-prep.js?v=104"></script>
+<script src="pages-customer.js?v=104"></script>
+<script src="ta.js?v=104"></script>
+<script src="app.js?v=104"></script>
+</body>
+</html>
